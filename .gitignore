@@ -1,7 +1,20 @@
 node_modules/
 out/
 *.vsix
-.env*
-.vscode/
-*.log
-practice/
+.npmrc
+.env
+.env.*
+!.env.template
+*.local
+*.pem
+*.key
+*.pfx
+secrets/
+*.secret*
+auth.json
+.dsa-repeat/
+bin/
+obj/
+
+# Local DSA progress snapshots (may contain interview notes and source)
+dsa-repeat-progress*.json

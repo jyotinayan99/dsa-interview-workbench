@@ -3,7 +3,9 @@
     "target": "ES2022",
     "module": "commonjs",
     "strict": true,
-    "outDir": "out"
+    "outDir": "out",
+    "rootDir": "src",
+    "skipLibCheck": true
   },
   "include": ["src"]
 }

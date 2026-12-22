@@ -1,0 +1,337 @@
+body {
+  padding: 10px 12px;
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  overflow-wrap: anywhere;
+}
+strong {
+  display: block;
+  text-align: center;
+  font: 600 clamp(20px, 15vw, 42px) var(--vscode-editor-font-family);
+  color: var(--vscode-testing-iconPassed);
+  margin: 10px 0;
+}
+small,
+h4 {
+  color: var(--vscode-descriptionForeground);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+h4 {
+  border-top: 1px solid var(--vscode-panel-border);
+  padding-top: 14px;
+  margin-bottom: 6px;
+}
+button,
+textarea {
+  font: inherit;
+  box-sizing: border-box;
+  border-radius: 4px;
+  width: 100%;
+  margin: 4px 0;
+  padding: 7px;
+  border: 1px solid var(--vscode-contrastBorder, transparent);
+}
+button {
+  cursor: pointer;
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+button:hover {
+  background: var(--vscode-button-secondaryHoverBackground);
+}
+.primary {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+.primary:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+textarea {
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  resize: vertical;
+  min-height: 55px;
+}
+:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+}
+.row {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.row > * {
+  flex: 1;
+  min-width: 55px;
+}
+#tests button {
+  width: auto;
+  flex: none;
+}
+#tests .row > div {
+  min-width: 130px;
+}
+#tests textarea {
+  font-family: var(--vscode-editor-font-family);
+  height: 80px;
+}
+article,
+pre {
+  white-space: pre-wrap;
+  padding: 9px;
+  background: var(--vscode-textBlockQuote-background);
+  margin: 8px 0;
+}
+.error {
+  color: var(--vscode-errorForeground);
+}
+body {
+  margin: 0;
+}
+#desk {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  gap: 5px;
+  overflow-y: auto;
+}
+#desk > * {
+  flex-shrink: 0;
+}
+#desk .row {
+  align-items: center;
+}
+#desk .row > span {
+  color: var(--vscode-testing-iconPassed);
+  text-align: right;
+  font-size: 12px;
+}
+#desk .row > b {
+  flex: 1;
+  min-width: 0;
+}
+#desk b + button,
+#desk textarea + button {
+  flex: 0 0 34px;
+  min-width: 30px;
+}
+#desk .row > textarea {
+  min-height: 39px;
+  height: 39px;
+  flex: 1;
+}
+#desk section {
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 70px;
+}
+#desk small {
+  font-size: 11px;
+}
+#desk strong {
+  font-size: clamp(18px, 13vw, var(--size));
+  margin: 3px 0;
+  font-variant-numeric: tabular-nums;
+}
+#desk button {
+  padding: 7px 3px;
+  min-width: 48px;
+}
+#desk .pick {
+  flex: 1.5;
+}
+#desk .row:has(.pick),
+#desk .session-options + .row {
+  padding-top: 10px;
+  margin-top: 5px;
+  border-top: 1px solid var(--vscode-panel-border);
+}
+#desk article {
+  line-height: 1.5;
+  border-left: 2px solid var(--vscode-textLink-foreground);
+}
+/* A real inner grid avoids the browser's native details-content box
+   becoming a single, half-width grid item. */
+#desk .session-options {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 3px 0 7px;
+  align-self: center;
+}
+#desk .session-options[hidden] {
+  display: none;
+}
+#desk .options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 5px;
+  align-items: stretch;
+  justify-items: stretch;
+}
+#desk .options-grid button {
+  min-width: 0;
+  width: 100%;
+  min-height: 30px;
+  padding: 6px 5px;
+  margin: 0;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#desk .session-notes {
+  width: 100%;
+  margin: 7px 0 0;
+  display: block;
+  min-height: 55px;
+}
+#desk .problem-heading {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+#desk .problem-heading .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 27px;
+  width: 27px;
+  min-width: 27px;
+  height: 27px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--vscode-icon-foreground, var(--vscode-foreground));
+  border: 1px solid transparent;
+}
+#desk .problem-heading .icon-button:hover {
+  background: var(
+    --vscode-toolbar-hoverBackground,
+    var(--vscode-button-secondaryHoverBackground)
+  );
+  border-color: var(--vscode-toolbar-hoverOutline, transparent);
+}
+#desk .problem-heading .icon-button[aria-expanded="true"] {
+  background: var(
+    --vscode-toolbar-activeBackground,
+    var(--vscode-button-secondaryBackground)
+  );
+}
+#desk .split-icon {
+  display: block;
+  position: relative;
+  width: 15px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+#desk .split-icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 55%;
+  border-left: 1.5px solid currentColor;
+}
+@media (max-width: 180px) {
+  #desk .options-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+button.stop {
+  background: #b02936;
+  color: white;
+  font-weight: 600;
+}
+button.stop:hover {
+  background: #cb3544;
+}
+button.stop:disabled {
+  opacity: 0.68;
+}
+button.tiny {
+  font-size: calc(1em - 1px);
+}
+button.run {
+  background: #65dbb8;
+  color: #10241e;
+  font-weight: 600;
+}
+button.run:hover {
+  background: #84eed0;
+}
+#tests textarea {
+  font-size: var(--vscode-editor-font-size);
+}
+@media (max-width: 245px) {
+  #desk button {
+    font-size: 11px;
+  }
+  #desk {
+    padding: 6px;
+  }
+}
+#desk button.mode {
+  flex: 0 0 86px;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 16px;
+  color: var(--vscode-textLink-foreground);
+  background: var(--vscode-input-background);
+}
+/* Preserve the conversation and submission controls in shorter windows. */
+@media (max-height: 720px) {
+  #desk {
+    gap: 3px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  #desk .options-grid {
+    gap: 4px;
+  }
+  #desk .options-grid button {
+    min-height: 28px;
+    padding: 5px 4px;
+  }
+  #desk .session-notes {
+    min-height: 42px;
+    height: 42px;
+    margin-top: 4px;
+  }
+  #desk .row:has(.pick),
+  #desk .session-options + .row {
+    padding-top: 6px;
+    margin-top: 3px;
+  }
+  #desk section {
+    min-height: 54px;
+  }
+  #desk .row > textarea {
+    min-height: 34px;
+    height: 34px;
+  }
+}
+
+#desk button.connection {
+  flex: 0 0 auto;
+  min-width: 0;
+  width: auto;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+#desk button.connection-icon {
+  flex: 0 0 25px;
+  width: 25px;
+  min-width: 25px;
+  padding: 3px;
+  font-size: 13px;
+  color: var(--vscode-testing-iconPassed, var(--vscode-foreground));
+  background: transparent;
+}

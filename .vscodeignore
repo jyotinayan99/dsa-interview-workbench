@@ -1,5 +1,9 @@
 **/*
 !out/*.js
+!media/*
 !README.md
-!INSTALL.md
 !package.json
+!bank.json
+
+!AGENTS.md
+!AGENTS/*

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DSA Repeat problem bank",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["title", "statement", "cases"],
+    "properties": {
+      "title": { "type": "string", "minLength": 1, "pattern": "\\S" },
+      "statement": { "type": "string", "minLength": 1, "pattern": "\\S" },
+      "method": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$",
+        "description": "Optional name for a single raw string argument returning int."
+      },
+      "cases": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["input", "expected"],
+          "properties": {
+            "input": { "type": "string" },
+            "expected": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

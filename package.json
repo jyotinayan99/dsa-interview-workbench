@@ -1,39 +1,349 @@
 {
-    "contributes":  {
-                        "commands":  [
-                                         {
-                                             "command":  "dsaInterview.toggle",
-                                             "title":  "DSA Interview: Start, Pause or Resume Timer"
-                                         },
-                                         {
-                                             "command":  "dsaInterview.reset",
-                                             "title":  "DSA Interview: Reset Timer"
-                                         }
-                                     ]
-                    },
-    "scripts":  {
-                    "package":  "npm run build \u0026\u0026 vsce package --no-dependencies --allow-missing-repository --skip-license",
-                    "build":  "tsc",
-                    "test":  "npm run build \u0026\u0026 node --test test/timer.test.cjs"
-                },
-    "description":  "Offline practice timer for coding interviews. Early preview.",
-    "devDependencies":  {
-                            "@types/node":  "^22.20.8",
-                            "@types/vscode":  "^1.100.0",
-                            "@vscode/vsce":  "^4.1.1",
-                            "typescript":  "^5.9.3"
-                        },
-    "version":  "0.0.1",
-    "engines":  {
-                    "vscode":  "^1.100.0"
-                },
-    "name":  "dsa-interview-workbench",
-    "private":  true,
-    "publisher":  "jyotinayan99",
-    "repository":  {
-                       "type":  "git",
-                       "url":  "https://github.com/jyotinayan99/dsa-interview-workbench.git"
-                   },
-    "main":  "./out/extension.js",
-    "displayName":  "DSA Interview Workbench"
+  "name": "dsa-repeat",
+  "version": "0.5.0",
+  "description": "Practice C++ and C# interviews with timed reasoning, local tests and optional AI review.",
+  "main": "./out/extension.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test test/*.test.js",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository --skip-license"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "1.100",
+    "@vscode/vsce": "^4.1.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  },
+  "publisher": "dsa-repeat-local",
+  "displayName": "DSA Repeat",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "repeat.open",
+        "title": "Open Workbench",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.layout",
+        "title": "Choose Layout",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.reset",
+        "title": "Restore Interview Split",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.import",
+        "title": "Import Problem Bank",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.history",
+        "title": "Revision History",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.key",
+        "title": "Store or Clear AI Key",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.next",
+        "title": "Next Problem",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.submit",
+        "title": "Submit Approach",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.solution",
+        "title": "Submit Solution",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.pick",
+        "title": "Choose Problem",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.language",
+        "title": "Change Language",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.prev",
+        "title": "Previous Problem",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.end",
+        "title": "End Session",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.export",
+        "title": "Export Problem Bank as JSON",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.wipe",
+        "title": "Clear Previous Attempts",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.browse",
+        "title": "Open Problem Explorer",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.online",
+        "title": "Start Interview from LeetCode File",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.search",
+        "title": "Search LeetCode",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.random",
+        "title": "Random LeetCode Problem",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.login",
+        "title": "LeetCode Sign In",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.web",
+        "title": "Open LeetCode Website",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.exportProgress",
+        "title": "Export Progress as JSON",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.connectCodex",
+        "title": "Connect Codex (ChatGPT Login)",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.paste",
+        "title": "Paste or Type Problem Text",
+        "category": "DSA Repeat"
+      },
+      {
+        "command": "repeat.agentGuide",
+        "title": "Install Import Agent Guide",
+        "category": "DSA Repeat"
+      }
+    ],
+    "configuration": {
+      "title": "DSA Repeat",
+      "properties": {
+        "repeat.cpp": {
+          "type": "string",
+          "default": "g++",
+          "description": "C++ compiler executable (GCC or Clang)",
+          "scope": "machine"
+        },
+        "repeat.flags": {
+          "type": "array",
+          "default": [
+            "-std=c++17",
+            "-O2"
+          ],
+          "description": "C++ compiler arguments",
+          "scope": "machine",
+          "items": {
+            "type": "string"
+          }
+        },
+        "repeat.dotnet": {
+          "type": "string",
+          "default": "dotnet",
+          "description": ".NET SDK executable",
+          "scope": "machine"
+        },
+        "repeat.target": {
+          "type": "string",
+          "default": "net8.0",
+          "description": "Installed target framework",
+          "scope": "machine"
+        },
+        "repeat.codex": {
+          "type": "string",
+          "default": "codex",
+          "description": "Native Codex executable. The default auto-detects the official Codex extension binary or CLI on PATH.",
+          "scope": "machine"
+        },
+        "repeat.provider": {
+          "type": "string",
+          "default": "offline",
+          "description": "Interviewer backend",
+          "scope": "machine-overridable",
+          "enum": [
+            "offline",
+            "codex",
+            "api"
+          ]
+        },
+        "repeat.model": {
+          "type": "string",
+          "default": "gpt-4.1-mini",
+          "description": "Responses API model",
+          "scope": "machine"
+        },
+        "repeat.timeout": {
+          "type": "number",
+          "default": 5,
+          "description": "Execution timeout in seconds",
+          "scope": "machine",
+          "minimum": 1
+        },
+        "repeat.startup": {
+          "type": "boolean",
+          "default": false,
+          "description": "Reopen existing interview in this workspace",
+          "scope": "window"
+        },
+        "repeat.strict": {
+          "type": "boolean",
+          "default": true,
+          "description": "Suppress free-form feedback until hint requested",
+          "scope": "machine"
+        },
+        "repeat.language": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "last",
+            "cs",
+            "cpp"
+          ],
+          "default": "last",
+          "description": "Language when starting implementation. Last asks on first use."
+        },
+        "repeat.timerSize": {
+          "type": "number",
+          "default": 31,
+          "minimum": 18,
+          "maximum": 42,
+          "description": "Maximum clock size in pixels."
+        },
+        "repeat.autoTests": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show tests when implementation begins."
+        },
+        "repeat.execution": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "ask",
+            "solve",
+            "console"
+          ],
+          "default": "auto",
+          "description": "Auto uses Solve when an AI provider is configured and console offline. Explicit bank methods take priority."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "repeatDesk",
+          "title": "DSA Repeat",
+          "icon": "media/icon.svg"
+        },
+        {
+          "id": "repeatLibrary",
+          "title": "DSA Problem Explorer",
+          "icon": "media/library.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "repeatPanel",
+          "title": "DSA Tests",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "repeatDesk": [
+        {
+          "id": "repeat.desk",
+          "name": "Interview",
+          "type": "webview"
+        }
+      ],
+      "repeatPanel": [
+        {
+          "id": "repeat.tests",
+          "name": "Test cases",
+          "type": "webview"
+        }
+      ],
+      "repeatLibrary": [
+        {
+          "id": "repeat.library",
+          "name": "Problem Explorer"
+        }
+      ]
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "repeat.submit",
+          "when": "repeat.approachActive",
+          "group": "navigation@1"
+        },
+        {
+          "command": "repeat.solution",
+          "when": "repeat.solutionActive",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "repeat.submit",
+        "key": "ctrl+alt+enter",
+        "mac": "cmd+alt+enter",
+        "when": "repeat.approachActive && editorTextFocus"
+      },
+      {
+        "command": "repeat.solution",
+        "key": "ctrl+alt+enter",
+        "mac": "cmd+alt+enter",
+        "when": "repeat.solutionActive && editorTextFocus"
+      }
+    ]
+  }
 }
